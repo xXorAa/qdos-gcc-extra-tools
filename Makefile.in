@@ -1,0 +1,35 @@
+srcdir = @srcdir@
+prefix = @prefix@
+exec_prefix = @exec_prefix@
+bindir = @bindir@
+CXX = @CXX@
+CPPFLAGS = @CPPFLAGS@
+CXXFLAGS = @CXXFLAGS@
+LDFLAGS = @LDFLAGS@
+LIBS = @LIBS@
+EXEEXT = @EXEEXT@
+INSTALL = install
+
+tool_cppflags = '-DQDOS_BINDIR="$(prefix)/bin"' '-DQDOS_EXEEXT="$(EXEEXT)"'
+
+programs = as$(EXEEXT) qdos-ar$(EXEEXT)
+
+all: $(programs)
+
+as$(EXEEXT): $(srcdir)/as.cpp $(srcdir)/subprocess.h Makefile
+	$(CXX) $(CPPFLAGS) $(tool_cppflags) -std=c++17 $(CXXFLAGS) $(LDFLAGS) -o $@ "$<" $(LIBS)
+
+qdos-ar$(EXEEXT): $(srcdir)/qdos-ar.cpp $(srcdir)/subprocess.h Makefile
+	$(CXX) $(CPPFLAGS) $(tool_cppflags) $(CXXFLAGS) $(LDFLAGS) -o $@ "$<" $(LIBS)
+
+install: all
+	$(INSTALL) -d "$(DESTDIR)$(bindir)"
+	$(INSTALL) -m 755 $(programs) "$(DESTDIR)$(bindir)/"
+
+clean:
+	rm -f $(programs)
+
+mrproper: clean
+	rm -f Makefile config.log config.status config.cache configure~
+
+.PHONY: all install clean mrproper
