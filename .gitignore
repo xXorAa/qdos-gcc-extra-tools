@@ -9,7 +9,7 @@
 /config.status
 
 # Native and Windows build products
-/as
-/as.exe
+/qdos-as
+/qdos-as.exe
 /qdos-ar
 /qdos-ar.exe

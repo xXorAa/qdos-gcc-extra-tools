@@ -1,5 +1,5 @@
 AC_INIT([qdos-gcc-extra-tools], [0.1])
-AC_CONFIG_SRCDIR([as.cpp])
+AC_CONFIG_SRCDIR([qdos-as.cpp])
 
 AC_LANG([C++])
 AC_PROG_CXX

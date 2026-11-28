@@ -589,7 +589,7 @@ PACKAGE_STRING='qdos-gcc-extra-tools 0.1'
 PACKAGE_BUGREPORT=''
 PACKAGE_URL=''
 
-ac_unique_file="as.cpp"
+ac_unique_file="qdos-as.cpp"
 # Factoring default headers for most tests.
 ac_includes_default="\
 #include <stddef.h>

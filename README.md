@@ -9,7 +9,7 @@ To build the original 32-bit Windows executables with MinGW-w64:
 make
 ```
 
-This builds `as.exe` and `qdos-ar.exe` with static linking and stripped
+This builds `qdos-as.exe` and `qdos-ar.exe` with static linking and stripped
 symbols by default. Supply `LDFLAGS` to override those defaults.
 
 For a native build, run `./configure` followed by `make`. You can also
@@ -25,7 +25,7 @@ Run `make install` to build and install both wrappers into the configured
 `bindir`. To stage the install under a separate root, run
 `make install DESTDIR=/path/to/staging`.
 
-The assembler wrapper forwards assembler options to `as68`. For a source
+The `qdos-as` wrapper forwards assembler options to `as68`. For a source
 whose first line contains `#`, it skips that line and runs `cpp` from
 `PATH` with the supplied `-D` definitions and the source directory on the
 include path. It restores the original source after assembly and saves

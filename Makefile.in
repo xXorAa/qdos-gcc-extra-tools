@@ -12,11 +12,11 @@ INSTALL = install
 
 tool_cppflags = '-DQDOS_BINDIR="$(prefix)/bin"' '-DQDOS_EXEEXT="$(EXEEXT)"'
 
-programs = as$(EXEEXT) qdos-ar$(EXEEXT)
+programs = qdos-as$(EXEEXT) qdos-ar$(EXEEXT)
 
 all: $(programs)
 
-as$(EXEEXT): $(srcdir)/as.cpp $(srcdir)/subprocess.h Makefile
+qdos-as$(EXEEXT): $(srcdir)/qdos-as.cpp $(srcdir)/subprocess.h Makefile
 	$(CXX) $(CPPFLAGS) $(tool_cppflags) -std=c++17 $(CXXFLAGS) $(LDFLAGS) -o $@ "$<" $(LIBS)
 
 qdos-ar$(EXEEXT): $(srcdir)/qdos-ar.cpp $(srcdir)/subprocess.h Makefile
