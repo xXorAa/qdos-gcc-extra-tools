@@ -70,7 +70,7 @@ static int assemble(const fs::path &source, const std::vector<std::string> &defi
         return 1;
     }
 
-    std::vector<std::string> cpp = {"cpp", "-P"};
+    std::vector<std::string> cpp = {"qdos-cpp", "-P"};
     if (source.has_parent_path()) {
         cpp.push_back("-I");
         cpp.push_back(source.parent_path().string());
