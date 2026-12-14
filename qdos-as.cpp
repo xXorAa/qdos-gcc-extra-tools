@@ -70,7 +70,11 @@ static int assemble(const fs::path &source, const std::vector<std::string> &defi
         return 1;
     }
 
+#ifdef _WIN32
+    std::vector<std::string> cpp = {subprocess::tool_path("qdos-cpp"), "-P"};
+#else
     std::vector<std::string> cpp = {"qdos-cpp", "-P"};
+#endif
     if (source.has_parent_path()) {
         cpp.push_back("-I");
         cpp.push_back(source.parent_path().string());
@@ -112,7 +116,7 @@ static int assemble(const fs::path &source, const std::vector<std::string> &defi
 
 int main(int argc, char **argv)
 {
-    std::vector<std::string> assembler = {QDOS_BINDIR "/as68" QDOS_EXEEXT};
+    std::vector<std::string> assembler = {subprocess::tool_path("as68")};
     std::vector<std::string> defines;
     std::string source;
     std::string output;

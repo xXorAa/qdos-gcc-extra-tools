@@ -16,8 +16,9 @@ For a native build, run `./configure` followed by `make`. You can also
 configure from a separate build directory by invoking the source tree's
 `configure` script from that directory.
 
-The wrappers run `as68` and `slb` from `PREFIX/bin`, with the `.exe` suffix
-on Windows. The default is `/usr/local/bin`. Use
+On Windows, the wrappers look for `as68.exe`, `slb.exe`, and `qdos-cpp.exe`
+beside the wrapper executables. Native Unix builds run `as68` and `slb`
+from `PREFIX/bin`, which defaults to `/usr/local/bin`. Use
 `./configure --prefix=/path/to/toolchain` to change the compiled-in tool path.
 The `--bindir` option controls where `make install` places the wrappers.
 
@@ -26,9 +27,9 @@ Run `make install` to build and install both wrappers into the configured
 `make install DESTDIR=/path/to/staging`.
 
 The `qdos-as` wrapper forwards assembler options to `as68`. For a source
-whose first line contains `#`, it skips that line and runs `cpp` from
-`PATH` with the supplied `-D` definitions and the source directory on the
-include path. It restores the original source after assembly and saves
+whose first line contains `#`, it skips that line and runs `qdos-cpp` with
+the supplied `-D` definitions and the source directory on the include path.
+On Unix it searches `PATH` for `qdos-cpp`. It restores the original source after assembly and saves
 available preprocessed output as `source.i` on failure.
 
 Run `make mrproper` to remove the built wrappers and the files generated

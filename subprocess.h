@@ -17,12 +17,28 @@
 #ifdef _WIN32
 #include <io.h>
 #include <process.h>
+#include <windows.h>
 #else
 #include <sys/wait.h>
 #include <unistd.h>
 #endif
 
 namespace subprocess {
+
+inline std::string tool_path(const char *name)
+{
+#ifdef _WIN32
+    char executable[MAX_PATH];
+    const auto length = GetModuleFileNameA(nullptr, executable, MAX_PATH);
+    if (length && length < MAX_PATH) {
+        std::string path(executable, length);
+        const auto slash = path.find_last_of("/\\");
+        if (slash != std::string::npos)
+            return path.substr(0, slash + 1) + name + QDOS_EXEEXT;
+    }
+#endif
+    return std::string(QDOS_BINDIR "/") + name + QDOS_EXEEXT;
+}
 
 #ifdef _WIN32
 // The Windows spawn functions join argv into a command line for the child.

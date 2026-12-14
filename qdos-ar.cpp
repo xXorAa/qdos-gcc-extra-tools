@@ -10,7 +10,6 @@
 
 #ifdef _WIN32
 #include <fcntl.h>
-#include <windows.h>
 #endif
 
 static std::FILE *open_member_list()
@@ -55,7 +54,7 @@ int main(int argc, char **argv)
     if (flags.empty() || flags.front() != '-')
         flags.insert(0, "-");
 
-    const char *const slb = QDOS_BINDIR "/slb" QDOS_EXEEXT;
+    const auto slb = subprocess::tool_path("slb");
     if (flags == "-rc" || flags == "-rcv" || flags == "-r" || flags == "-c") {
         std::vector<std::string> arguments = {slb, flags, "-ek", argv[2]};
         arguments.insert(arguments.end(), argv + 3, argv + argc);
